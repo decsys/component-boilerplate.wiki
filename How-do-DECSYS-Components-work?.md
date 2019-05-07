@@ -9,8 +9,8 @@ DECSYS Components are just React Components + metadata. There are two important 
 
 The Component entrypoint **must** export:
 
-- a React Component as a default export, e.g. `export default MyComponent`
-- `name`: The name of the Component, e.g. `MyComponent`
+- a React Component as a default export, e.g. `export default Component`
+- `name`: The name of the Component, e.g. `Component`
 
 The React Component **must** also feature the following metadata properties:
 
@@ -26,10 +26,9 @@ This boilerplate contains the appropriate dependencies and configuration for bun
 
 Make sure:
 
-- The React component is named, as the bundling process uses the component's name as the `name` export.
 - The React component has the required metadata properties noted above.
 - `package.json` contains necessary information:
-  - `bundle` should be set to the filename, without extension, you want to use for the single file bundle output.
+  - `componentName` will be used both as the Component's name (used by React and exported from the module) and the bundle filename.
 
 For more detail on the bundling requirements and how this repo meets them, read on.
 
@@ -54,5 +53,4 @@ The bundle process needs to obey the following rules:
   - Rollup tree shakes wherever it can :)
 - Rollup replaces the appropriate globals
 - Rollup produces an IIFE bundle in a single file.
-- The build script `build/esm-export.js` changes the IIFE to a locally scoped variable (`const`), instead of a global (`var`)
-- The build script `build/esm-export.js` adds ESM exports to export the relevant bits of the IIFE module.
+- Rollup adds a footer after the IIFE declaration which performs the exports expected by the Survey Platform.
