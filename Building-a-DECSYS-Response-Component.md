@@ -45,7 +45,7 @@ Inside the `src/` folder is where all the actual code that makes up your compone
 
 You can use any SVG React Component as an Icon, but the boilerplate comes with [`styled-icons`](https://styled-icons.js.org/) as a dependency, so you can pick and choose from that wide set of existing icon components.
 
-# Writing a Response Component
+# Examining a Response Component
 
 ## Structure
 Let's take a look in the `src/` folder at what makes up our component.
@@ -88,13 +88,9 @@ Storybook will hot reload as you make changes, so we recommend keeping it open w
 
 Also, Storybook is configured to load all `.stories.js` files it finds in the `src/` folder. So if you add any other component files, you can give them their own `.stories.js` files, with their own stories, to ensure they behave as you expect.
 
-## Editing the component
-
-All that remains, is for us to replace the questionable text input component that comes with the boilerplate with our cool new checkboxes component.
+## Props
 
 So let's take a look at `Component.js`, and spend a moment talking about Props.
-
-### Props
 
 ```js
 const Component = ({ label, text, logResults }) => {}
@@ -124,5 +120,15 @@ The Platform documentation lists all API Methods it currently exposes, but to gi
 - `setNextEnabled` - sets whether the `Next` button on the page is enabled (`true`) or disabled (`false`).
     - Some of the built in components use this to prevent a participant proceeding until they have supplied an answer.
 
-### Checkboxes Component
+# Writing a Response Component
+
+Finally, let's get onto the meat of the thing: actually making a Response Component.
+
+We're going to build our Component from the bottom up, as is common in React.
+
+So, we're going to need a `components/` folder.
+
+- `mkdir components` (inside `src/`)
+
+And let's add a new file `LabelledCheckbox.js`. This component will simply represent a checkbox, with a label.
 
