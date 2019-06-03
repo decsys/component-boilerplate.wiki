@@ -43,6 +43,41 @@ Inside the `src/` folder is where all the actual code that makes up your compone
 
 `metadata.js` is for, well, component metadata. Right now, that only consists of the **Icon** that should be used for your component inside the Survey Platform.
 
-You can use any SVG React Component as an Icon, but the boilerplate comes with [`styled-icons`](https://styled-icons.js.org/) installed, so you can pick and choose from that wide set of existing icon components.
+You can use any SVG React Component as an Icon, but the boilerplate comes with [`styled-icons`](https://styled-icons.js.org/) as a dependency, so you can pick and choose from that wide set of existing icon components.
 
 # Writing a Response Component
+
+## Structure
+Let's take a look in the `src/` folder at what makes up our component.
+
+- `index.js` - the entry point for the build process, shouldn't need changing, basically ever.
+- `metadata.js` - specifies the **Icon** to use for the component.
+    - **Must** provide `icon` as a named export.
+- `Component.js` - the actual code for a top level React Component.
+    - Also, sets some further metadata properties to exports from the `Component.props.js` file.
+        - `params` - The Parameters for the Component that can be configured by the UI in the Survey Platform.
+        - `propTypes` - React PropTypes for all props for the Component.
+        - `defaultProps` - React Prop Defaults.
+- `Component.props.js` - Contains a specification for all the React Props the Component can receive.
+    - The DECSYS `param-types` library is used to help specify Parameters for the Component.
+    - **Must** provide named exports for `params`, `propTypes`, `defaultProps`.
+- `Component.stories.js` - Contains [StoryBook](https://storybook.js.org/) stories for the top level React Component.
+    - These are like functioning visual tests of our component.
+
+As you can see, `Component.js` and `Component.props.js` are directly linked. You don't have to use the `.props.js` pattern with `param-types` for your Component's props, as long as your Component has the `params`, `propTypes` and `defaultProps` properties.
+
+## Stories
+
+`.stories.js` comes with a single story that renders your top level component as is.
+
+Let's start by running Storybook for the component that's already in the boilerplate.
+
+We'll need to make sure all our dependencies are installed. This is after all a JavaScript project with a `package.json`.
+
+On your favourite command line:
+1. Change to the project directory, containing the `package.json`
+    - e.g. `cd ~/checkboxes-component`
+1. `npm install`
+1. `npm run storybook`
+
+Give it a while to build, then it should pop open a tab in your favourite browser with a preview of the component.
