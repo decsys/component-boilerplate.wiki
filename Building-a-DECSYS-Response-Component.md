@@ -66,6 +66,8 @@ Let's take a look in the `src/` folder at what makes up our component.
 
 As you can see, `Component.js` and `Component.props.js` are directly linked. You don't have to use the `.props.js` pattern with `param-types` for your Component's props, as long as your Component has the `params`, `propTypes` and `defaultProps` properties.
 
+If you want to add any other components, that make up your final exported component, feel free to do so as you would normally in React. We recommend using a `components/` directory for them.
+
 ## Stories
 
 `.stories.js` comes with a single story that renders your top level component as is.
@@ -81,3 +83,46 @@ On your favourite command line:
 1. `npm run storybook`
 
 Give it a while to build, then it should pop open a tab in your favourite browser with a preview of the component.
+
+Storybook will hot reload as you make changes, so we recommend keeping it open while you're developing.
+
+Also, Storybook is configured to load all `.stories.js` files it finds in the `src/` folder. So if you add any other component files, you can give them their own `.stories.js` files, with their own stories, to ensure they behave as you expect.
+
+## Editing the component
+
+All that remains, is for us to replace the questionable text input component that comes with the boilerplate with our cool new checkboxes component.
+
+So let's take a look at `Component.js`, and spend a moment talking about Props.
+
+### Props
+
+```js
+const Component = ({ label, text, logResults }) => {}
+```
+
+`Component.js` is written as a functional React component, and the one in the boilerplate gets 3 props.
+
+If we look inside `Component.props.js` we'll gain some insight into one of our props:
+
+```js
+// Specify Configurable Parameters
+const params = {
+  label: ParamTypes.string("label", "Enter some text")
+};
+```
+
+So, `label` is a Configurable Parameter prop. It's been configured using `param-types` and will show up in the Platform's Survey Editor. This is one type of prop that a Component will be passed by the platform: its `params`.
+
+Another type is its results. If there is any previous response stored for a component when it is loaded, it can be passed the values from that response, so it displays the previous response. In the boilerplate component, `text` is an example of a results prop. Since it's not configured in the UI, it's not defined in `params`.
+
+The final type of prop is a Platform API prop. The Survey Platform passes a few API methods down to any Response Component it renders, should the Component care to use them. `logResults` is an API method which allows the component to log results data with the Platform.
+
+The Platform documentation lists all API Methods it currently exposes, but to give you an idea, here are a few:
+
+- `logResults` - logs data as a results submission for this Response Component
+- `logEvent` - logs some payload data as a Response Component custom event
+- `setNextEnabled` - sets whether the `Next` button on the page is enabled (`true`) or disabled (`false`).
+    - Some of the built in components use this to prevent a participant proceeding until they have supplied an answer.
+
+### Checkboxes Component
+
