@@ -6,7 +6,7 @@ This serves as a home for extended documentation and interesting information reg
 The following Guides are available:
 - [Exploring the boilerplate](https://github.com/decsys/component-boilerplate/wiki/Exploring-the-boilerplate)
    - Gives an overview of what's contained in the boilerplate, and which files are of interest when making a component.
-- [How to build a DECSYS Response Component](https://github.com/decsys/component-boilerplate/wiki/Building-a-DECSYS-Response-Component)
+- [How to make a DECSYS Response Component](https://github.com/decsys/component-boilerplate/wiki/Making-a-DECSYS-Response-Component)
 - [How to add Response Statistics to your Component](https://github.com/decsys/component-boilerplate/wiki/Component-Statistics)
 
 # Info
