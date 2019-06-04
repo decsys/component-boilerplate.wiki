@@ -121,10 +121,21 @@ The following libraries are provided by the Platform:
 - Victory
 - MathJS
 
-### In `package.json`
+## In `package.json`
 
 You can see the Platform provided dependencies listed under `peerDependencies` in `package.json.
 
 You shouldn't need to change `devDependencies` as the boilerplate build process should be suitable for most cases. If you do need additional Rollup plugins, or end up using a different bundler or other tools, you should install those as `devDependencies` (`npm install <package> -D`).
 
 If your component requires any other npm packages, you should install these as regular `dependencies` (`npm install <package>`), and Rollup will bundle them up when you build.
+
+# NPM scripts
+
+Tasks for development and building are specified as NPM Scripts in `package.json`.
+
+The boilerplate provides the following useful scripts:
+
+- `npm run storybook` - builds all `*.stories.js` files and runs the StoryBook UI
+- `npm run build` - run Rollup, bundling your component into a single `.js` file suitable for immediate use in the Survey Platform.
+
+There are a few more scripts, but they are mainly composed into the ones above. You can see them all inside `package.json`.
