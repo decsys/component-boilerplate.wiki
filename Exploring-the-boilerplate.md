@@ -80,7 +80,7 @@ For information on writing stories, you can refer to [Storybook's Documentation]
 So let's take a look at `Component.js`, and spend a moment talking about Props.
 
 ```js
-const Component = ({ label, text, logResults }) => {}
+const Component = ({ label, text, logResults, setNextEnabled }) => {}
 ```
 
 `Component.js` is written as a functional React component, and the one in the boilerplate gets 3 props.
@@ -98,7 +98,7 @@ So, `label` is a Configurable Parameter prop. It's been configured using `param-
 
 Another type is its results. If there is any previous response stored for a component when it is loaded, it can be passed the values from that response, so it displays the previous response. In the boilerplate component, `text` is an example of a results prop. Since it's not configured in the UI, it's not defined in `params`.
 
-The final type of prop is a Platform API prop. The Survey Platform passes a few API methods down to any Response Component it renders, should the Component care to use them. `logResults` is an API method which allows the component to log results data with the Platform.
+The final type of prop is a Platform API prop. The Survey Platform passes a few API methods down to any Response Component it renders, should the Component care to use them. For example, `logResults` is an API method which allows the component to log results data with the Platform.
 
 The Platform documentation lists all API Methods it currently exposes, but to give you an idea, here are a few:
 
@@ -106,6 +106,7 @@ The Platform documentation lists all API Methods it currently exposes, but to gi
 - `logEvent` - logs some payload data as a Response Component custom event
 - `setNextEnabled` - sets whether the `Next` button on the page is enabled (`true`) or disabled (`false`).
     - Some of the built in components use this to prevent a participant proceeding until they have supplied an answer.
+    - The boilerplate Component enables the button on load, as the Platform has the button disabled by default.
 
 # Dependencies
 
