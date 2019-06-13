@@ -73,14 +73,14 @@ While the boilerplate is a useful reference point, particularly for the relation
 
 Simply empty out the contents of the Component function declaration. If you like you could have it return a `<div>` so StoryBook will still render it when you save.
 
-While we've removed most of the props, we've left `logResults`, as we'll definitely be using that. Most, if not all, Components probably will.
+While we've removed most of the props, we've left `logResults` and `setNextEnabled`, as we'll definitely be using them. Most, if not all, Components probably will.
 
 ```jsx
 import React, { useState, useEffect } from "react";
 import * as props from "./Component.props";
 
 // Build a Response Component as a React Functional Component
-const Component = ({ logResults }) => {
+const Component = ({ logResults, setNextEnabled }) => {
   return <div>Hello, World!</div>
 };
 
@@ -96,7 +96,7 @@ export default Component;
 
 Essentially we'll empty out the key/value pairs in the three object declarations, as our Component now takes no props.
 
-The exception, as above, is that we might as well leave `logResults` as we know we'll be using it.
+The exception, as above, is that we might as well leave `logResults` and `setNextEnabled` as we know we'll be using them.
 
 ```js
 import PropTypes from "prop-types";
@@ -107,7 +107,8 @@ const params = {};
 
 // Specify PropTypes for non-Configurable Props
 const staticPropTypes = {
-  logResults: PropTypes.func.isRequired
+  logResults: PropTypes.func.isRequired,
+  setNextEnabled: PropTypes.func.isRequired
 };
 
 // Specify Defaults for non-Configurable Props
@@ -232,9 +233,12 @@ Here's our `Component.js` now.
 import Button from "./components/Button";
 
 // Build a Response Component as a React Functional Component
-const Component = ({ textColor, count: initialCount, logResults }) => {
+const Component = ({ textColor, count: initialCount, logResults, setNextEnabled }) => {
   const [count, setCount] = useState(initialCount);
-  useEffect(() => logResults({count}), [count]);
+  useEffect(() => {
+    logResults({count});
+    setNextEnabled(true);
+  }, [count]);
 
   const handleClick = () => setCount(count + 1);
 
@@ -253,17 +257,18 @@ const Component = ({ textColor, count: initialCount, logResults }) => {
 
 We've imported our new `Button`, and we're also using React's `useState` and `useEffect` hooks (which should still be imported from the boilerplate code).
 
-We've got 3 props:
+We've got 4 props:
 - `textColor` - This will have been configured in the UI, and we'll want to pass it onto our 
 Button
 - `count` - This will be the previously stored results count - we've renamed it to `initialCount` so as not to conflict with our local `count` state.
 - `logResults` - as previously passed into the boilerplate, this is an API Method from the Survey Platform.
+- `setNextEnabled` - as previously passed into the boilerplate, this is an API Method from the Survey Platform.
 
 We've declared a local state variable `count` to track the current count, initialised to `initialCount`.
 
-We've declared an effect to log the `count` as a result, whenever it changes. Note that the `logResults` payload **must** be an object, not just the raw value of `count`.
+We've declared an effect to log the `count` as a result, whenever it changes. Note that the `logResults` payload **must** be an object, not just the raw value of `count`. This effect also enables the Next Button, because we've decided it's acceptable for Participants to proceed without ever clicking our button.
 
-We've added a click handler to increment the `count`.
+We've added a click handler to increment the `count`. Note that we could move `setNextEnabled` to here if we wanted Participants to always click the button at least once.
 
 Finally, we render the current value of the `count`, and the Button, with both `textColor` and `handleClick` passed through.
 
@@ -293,7 +298,8 @@ const params = {
 // Specify PropTypes for non-Configurable Props
 const staticPropTypes = {
   count: PropTypes.number,
-  logResults: PropTypes.func.isRequired
+  logResults: PropTypes.func.isRequired,
+  setNextEnabled: PropTypes.func.isRequired
 };
 
 // Specify Defaults for non-Configurable Props
