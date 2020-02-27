@@ -182,31 +182,40 @@ This isn't a Guide on writing StoryBook stories, so we'll just briefly talk abou
 
 ```jsx
 import React from "react";
-import { storiesOf } from "@storybook/react";
 import { action } from "@storybook/addon-actions";
 import Button from "./Button";
+
+export default {
+  title: "Button",
+  component: Button
+};
 
 const actions = {
   onClick: action("Button clicked")
 };
 
-storiesOf("Button", module)
-  .add("Default", () => <Button {...actions}>Hello</Button>)
-  .add("Red", () => (
-    <Button textColor="red" {...actions}>
-      Hello
-    </Button>
-  ));
+export const Basic = () => <Button {...actions}>Hello</Button>;
+
+export const Red = () => (
+  <Button textColor="red" {...actions}>
+    Hello
+  </Button>
+);
 ```
 
 We import the following:
 - `React` so we can write `JSX`
-- `storiesOf` so we can write stories.
 - `action` which provides callbacks that log messages inside the Storybook UI. We'll use this for testing `onClick`.
 - `Button` - the Button component we just wrote.
 
-Next up, we tell Storybook that all the Stories defined here are for `"Button"`. Then we define two stories:
-- A `Default` one in which we've passed no custom params (other than an `onClick` action to provide logging).
+Our stories file is written using Storybook's [Component Story Format](https://storybook.js.org/docs/formats/component-story-format/).
+
+So, we define a **default** export, which consists of metadata to tell Storybook how to present out stories:
+- `title` which is a Friendly label for grouping these stories inside Storybook's UI
+- `component` - the we are writing stories for: in this case `Button`.
+
+Then we define two stories (all named exports from a `stories` file are considered to be stories):
+- A `Basic` one in which we've passed no custom params (other than an `onClick` action to provide logging).
 - A `Red` one in which we also pass our `textColor` prop
 
 Save this file, and check the StoryBook tab in your browser. You shouldn't even need to rerun StoryBook for it to pick up the new file, and add your Button stories to the UI. See how the `Red` story has red text.
@@ -332,11 +341,11 @@ Let's add another story, to prove that `textColor` and `count` are working.
 ```jsx
 // ...
 
-storiesOf("Component", module)
-  .add("Default", () => <Component {...actions} />)
-  .add("Green Button Text, Count starts at 7", () => (
-    <Component {...actions} textColor="green" count={7} />
-  ));
+export const Basic = () => <Component {...actions} />;
+
+export const ColoredButtonTextAndInitialCount = () => (
+  <Component {...actions} textColor="green" count={7} />
+);
 ```
 
 Here, we've removed the `text` prop from the default story, as that was for the boilerplate component.
